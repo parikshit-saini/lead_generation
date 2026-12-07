@@ -1,0 +1,83 @@
+@use "../../styles/mixins" as *;
+
+.footer {
+  background: var(--q-navy-panel);
+  color: rgba(255, 255, 255, 0.68);
+  padding: 5rem 0 2rem;
+  font-size: 0.93rem;
+}
+.blurb {
+  margin: 1.25rem 0 1.5rem;
+  max-width: 340px;
+  line-height: 1.6;
+}
+.contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+  li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  svg {
+    color: #7fa0ff;
+    flex: none;
+  }
+  a {
+    color: rgba(255, 255, 255, 0.82);
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+.colTitle {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 1.1rem;
+}
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+  a {
+    color: rgba(255, 255, 255, 0.78);
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+.bottom {
+  margin-top: 4rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  p {
+    margin: 0;
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    padding: 0;
+    margin: 0;
+  }
+  a {
+    color: rgba(255, 255, 255, 0.6);
+    &:hover {
+      color: #fff;
+    }
+  }
+}

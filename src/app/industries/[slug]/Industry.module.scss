@@ -1,0 +1,57 @@
+@use "../../../styles/mixins" as *;
+
+.typesCard {
+  @include card;
+  box-shadow: var(--q-shadow-lg);
+  padding: 1.75rem;
+  max-width: 460px;
+  margin-left: auto;
+  @include down($bp-lg) {
+    margin-left: 0;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+    @include down($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+  li {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--q-ink);
+  }
+  li svg {
+    flex: none;
+    margin-top: 4px;
+    color: var(--q-success);
+  }
+}
+.typesHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--q-line);
+  span {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--q-gradient);
+    color: #fff;
+  }
+  p {
+    margin: 0;
+    font-weight: 700;
+    color: var(--q-ink);
+  }
+}

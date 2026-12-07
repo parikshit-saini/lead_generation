@@ -1,0 +1,101 @@
+@use "../../styles/mixins" as *;
+
+.phases {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+.phase {
+  @include card;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+.phaseHead {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--q-line);
+  max-width: 820px;
+  @include down($bp-sm) {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+.phaseNum {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.2rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: var(--q-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.phaseTime {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--q-accent);
+  margin-bottom: 0.4rem;
+}
+.phaseGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr;
+  gap: 2rem;
+  @include down($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+  li {
+    font-size: 0.95rem;
+  }
+}
+.col {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--q-faint);
+  margin-bottom: 1rem;
+}
+.output {
+  padding: 1.4rem;
+  border-radius: var(--q-radius);
+  background: var(--q-bg-tint);
+}
+.outputText {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--q-ink);
+  margin: 0;
+}
+.deliv {
+  height: 100%;
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--q-line);
+  border-radius: var(--q-radius-lg);
+  svg {
+    flex: none;
+    color: var(--q-accent);
+    margin-top: 2px;
+  }
+  h3 {
+    font-size: 1.02rem;
+    margin-bottom: 0.25rem;
+  }
+  p {
+    margin: 0;
+    color: var(--q-muted);
+    font-size: 0.9rem;
+  }
+}

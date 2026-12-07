@@ -1,0 +1,230 @@
+@use "../../styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--q-header-h);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.3s var(--q-ease),
+    background 0.3s var(--q-ease);
+}
+.scrolled {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom-color: var(--q-line);
+}
+
+.bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav {
+  flex: 1;
+  @include down($bp-lg) {
+    display: none;
+  }
+}
+.list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hasMenu {
+  position: relative;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+  color: var(--q-ink-2);
+  font-size: 0.93rem;
+  font-weight: 500;
+  transition:
+    color 0.2s,
+    background 0.2s;
+  svg {
+    transition: transform 0.25s var(--q-ease);
+    opacity: 0.6;
+  }
+  &:hover {
+    color: var(--q-ink);
+    background: var(--q-bg-soft);
+  }
+}
+.active {
+  color: var(--q-ink);
+  font-weight: 600;
+}
+.rot {
+  transform: rotate(180deg);
+}
+
+.mega {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -1rem;
+  width: 640px;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--q-line);
+  border-radius: var(--q-radius-lg);
+  box-shadow: var(--q-shadow-lg);
+  &::before {
+    // hover bridge
+    content: "";
+    position: absolute;
+    inset: -16px 0 auto;
+    height: 16px;
+  }
+}
+.megaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+}
+.megaItem {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.85rem;
+  border-radius: var(--q-radius);
+  color: var(--q-ink);
+  transition: background 0.2s;
+  strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  small {
+    display: block;
+    color: var(--q-muted);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  &:hover {
+    background: var(--q-bg-soft);
+    color: var(--q-ink);
+    .megaIcon {
+      background: var(--q-accent);
+      color: #fff;
+    }
+  }
+}
+.megaIcon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--q-accent-soft);
+  color: var(--q-accent);
+  transition: all 0.25s var(--q-ease);
+}
+.megaFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding: 0.9rem 0.85rem 0.4rem;
+  border-top: 1px solid var(--q-line);
+  font-size: 0.83rem;
+  color: var(--q-muted);
+  a {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  @include down($bp-lg) {
+    display: none;
+  }
+}
+.talk {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--q-ink);
+  &:hover {
+    color: var(--q-accent);
+  }
+}
+
+.burger {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--q-line);
+  background: #fff;
+  color: var(--q-ink);
+  @include up($bp-lg) {
+    display: none;
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: var(--q-header-h) 0 0;
+  background: #fff;
+  overflow-y: auto;
+  padding: 1rem 0 2.5rem;
+  border-top: 1px solid var(--q-line);
+}
+.mGroup {
+  border-bottom: 1px solid var(--q-line);
+}
+.mHead,
+.mLink {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--q-ink);
+  background: none;
+  border: 0;
+  text-align: left;
+  svg {
+    transition: transform 0.25s;
+  }
+}
+.mLink {
+  border-bottom: 1px solid var(--q-line);
+}
+.mSub {
+  list-style: none;
+  padding: 0 0 1rem;
+  margin: 0;
+  a {
+    display: block;
+    padding: 0.5rem 0;
+    color: var(--q-muted);
+    font-weight: 500;
+  }
+}

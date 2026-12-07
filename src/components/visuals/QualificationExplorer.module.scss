@@ -1,0 +1,175 @@
+@use "../../styles/mixins" as *;
+
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 1.5rem;
+  @include down($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tabs {
+  display: grid;
+  gap: 0.5rem;
+  @include down($bp-lg) {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(180px, 1fr);
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scroll-snap-type: x mandatory;
+  }
+}
+.tab {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  border-radius: var(--q-radius);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--q-ink-2);
+  transition: all 0.3s var(--q-ease);
+  scroll-snap-align: start;
+  strong {
+    display: block;
+    color: var(--q-ink);
+    font-size: 1rem;
+  }
+  small {
+    display: block;
+    color: var(--q-muted);
+    font-size: 0.83rem;
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  &:hover {
+    background: rgba(255, 255, 255, 0.7);
+  }
+}
+.tabActive {
+  background: #fff;
+  border-color: var(--q-line);
+  box-shadow: var(--q-shadow);
+  .num {
+    background: var(--q-accent);
+    color: #fff;
+    border-color: var(--q-accent);
+  }
+}
+.tabDone .num {
+  background: var(--q-success-soft);
+  color: var(--q-success);
+  border-color: transparent;
+}
+.num {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid var(--q-line-strong);
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.3s var(--q-ease);
+}
+
+.panel {
+  @include card;
+  box-shadow: var(--q-shadow);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  min-height: 420px;
+  @include down($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+.funnel {
+  padding: 2rem;
+  background: var(--q-bg-tint);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-right: 1px solid var(--q-line);
+  @include down($bp-md) {
+    border-right: 0;
+    border-bottom: 1px solid var(--q-line);
+  }
+}
+.layer {
+  height: 46px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--q-faint);
+  background: #fff;
+  border: 1px dashed var(--q-line-strong);
+  transition:
+    background 0.4s,
+    color 0.4s,
+    border-color 0.4s;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.layerOn {
+  background: linear-gradient(90deg, #2450e6, #3d6ef2);
+  border: 1px solid transparent;
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgba(36, 80, 230, 0.7);
+}
+.funnelNote {
+  margin: 0.75rem 0 0;
+  font-size: 0.72rem;
+  color: var(--q-faint);
+  text-align: center;
+}
+
+.detail {
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.gateLabel {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--q-accent);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.gateTitle {
+  font-size: 1.5rem;
+  margin-bottom: 0.9rem;
+}
+.gateText {
+  color: var(--q-muted);
+}
+.checks {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.55rem;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--q-ink);
+  }
+  svg {
+    color: var(--q-success);
+  }
+}

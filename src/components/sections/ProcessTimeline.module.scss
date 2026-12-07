@@ -1,0 +1,73 @@
+@use "../../styles/mixins" as *;
+
+.track {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--q-accent) 0%, var(--q-line-strong) 60%, transparent);
+  }
+  @include down($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+    &::before {
+      display: none;
+    }
+  }
+  @include down($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+.step {
+  position: relative;
+}
+.marker {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--q-line-strong);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+  span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--q-ink);
+  }
+}
+.step:first-child .marker {
+  background: var(--q-accent);
+  border-color: var(--q-accent);
+  span {
+    color: #fff;
+  }
+  box-shadow: 0 0 0 6px var(--q-accent-soft);
+}
+.time {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--q-accent);
+  margin-bottom: 0.4rem;
+}
+.title {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+.text {
+  color: var(--q-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}

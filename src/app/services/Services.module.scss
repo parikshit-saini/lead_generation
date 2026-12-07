@@ -1,0 +1,62 @@
+@use "../../styles/mixins" as *;
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  @include card;
+  @include down($bp-md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.rowVisual {
+  border-radius: var(--q-radius-lg);
+  background:
+    radial-gradient(70% 70% at 80% 10%, rgba(36, 80, 230, 0.1), transparent 70%),
+    var(--q-bg-tint);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.rowBody {
+  padding-block: 1rem;
+  padding-right: 1rem;
+}
+.idx {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--q-accent);
+  margin-bottom: 1rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--q-line);
+  @include down($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+  dt {
+    font-size: 0.74rem;
+    color: var(--q-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  dd {
+    margin: 0.2rem 0 0;
+    font-weight: 600;
+    color: var(--q-ink);
+  }
+}

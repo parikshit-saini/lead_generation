@@ -1,0 +1,73 @@
+@use "../../styles/mixins" as *;
+
+.card {
+  @include card;
+  box-shadow: var(--q-shadow-lg);
+  overflow: hidden;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.25rem 1.4rem;
+  border-bottom: 1px solid var(--q-line);
+}
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--q-ink);
+  color: #fff;
+}
+.title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--q-ink);
+}
+.sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--q-muted);
+}
+.list {
+  margin: 0;
+  padding: 0.5rem 1.4rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  & + .row {
+    border-top: 1px solid var(--q-line);
+  }
+  dt {
+    font-weight: 500;
+    font-size: 0.88rem;
+    color: var(--q-ink-2);
+  }
+  dd {
+    margin: 0;
+    span {
+      display: block;
+      height: 9px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--q-bg-tint), #dfe6f7);
+      margin-left: auto;
+    }
+  }
+}
+.foot {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.4rem;
+  font-size: 0.76rem;
+  color: var(--q-muted);
+  background: var(--q-bg-soft);
+  border-top: 1px solid var(--q-line);
+}

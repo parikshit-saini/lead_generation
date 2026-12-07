@@ -1,0 +1,60 @@
+@use "../../styles/mixins" as *;
+
+.explorer {
+  background: var(--q-bg-soft);
+  border: 1px solid var(--q-line);
+  border-radius: var(--q-radius-xl);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+.verGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  @include down($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+.ver {
+  height: 100%;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--q-line);
+  border-radius: var(--q-radius-lg);
+  svg {
+    color: var(--q-accent);
+  }
+  h3 {
+    font-size: 1.02rem;
+    margin: 0.9rem 0 0.35rem;
+  }
+  p {
+    margin: 0;
+    color: var(--q-muted);
+    font-size: 0.9rem;
+  }
+}
+.rep {
+  height: 100%;
+  padding: 2rem;
+  border-radius: var(--q-radius-lg);
+  background: linear-gradient(180deg, var(--q-bg-tint), #fff 70%);
+  border: 1px solid var(--q-line);
+  span {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--q-ink);
+    color: #fff;
+  }
+  h3 {
+    font-size: 1.15rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+  p {
+    margin: 0;
+    color: var(--q-muted);
+  }
+}

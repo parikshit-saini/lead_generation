@@ -1,0 +1,198 @@
+@use "../../styles/mixins" as *;
+
+.card {
+  position: relative;
+  @include card;
+  box-shadow: var(--q-shadow-lg);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+.head {
+  margin-bottom: 1.75rem;
+}
+.title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--q-bg-tint);
+  overflow: hidden;
+}
+.progressBar {
+  display: block;
+  height: 100%;
+  background: var(--q-gradient);
+  border-radius: 4px;
+  transition: width 0.5s var(--q-ease);
+}
+.stepLabel {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: var(--q-muted);
+}
+.fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+.label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--q-ink);
+  em {
+    color: var(--q-accent);
+    font-style: normal;
+  }
+}
+.opt {
+  font-weight: 400;
+  color: var(--q-faint);
+}
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--q-line-strong);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--q-ink);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  &::placeholder {
+    color: var(--q-faint);
+  }
+  &:hover {
+    border-color: #b9c1d0;
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--q-accent);
+    box-shadow: 0 0 0 4px rgba(36, 80, 230, 0.12);
+  }
+  &[aria-invalid="true"] {
+    border-color: #d64545;
+    box-shadow: 0 0 0 4px rgba(214, 69, 69, 0.08);
+  }
+}
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235b6577' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+textarea.input {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.option {
+  position: relative;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--q-line-strong);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--q-ink-2);
+  cursor: pointer;
+  transition: all 0.2s var(--q-ease);
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  &:hover {
+    border-color: var(--q-ink);
+  }
+  &:focus-within {
+    @include focus-ring;
+  }
+}
+.optionOn {
+  background: var(--q-ink);
+  border-color: var(--q-ink);
+  color: #fff;
+}
+
+.check {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.86rem;
+  color: var(--q-muted);
+  cursor: pointer;
+  input {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--q-accent);
+  }
+  a {
+    text-decoration: underline;
+  }
+}
+
+.error {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #c03636;
+  font-weight: 500;
+}
+.serverError {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: #fdeeee;
+  color: #a12b2b;
+  font-size: 0.88rem;
+}
+.assure {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--q-faint);
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.done {
+  text-align: center;
+  padding: 2rem 0.5rem;
+  h2 {
+    outline: none;
+    margin: 1.25rem 0 0.75rem;
+  }
+}
+.doneIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--q-success-soft);
+  color: var(--q-success);
+}

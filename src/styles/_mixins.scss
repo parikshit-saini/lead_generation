@@ -1,0 +1,32 @@
+// Shared SCSS helpers for CSS Modules. Design tokens themselves are
+// exposed as CSS custom properties in globals.scss (:root), so modules
+// reference var(--q-*) and only use these mixins for breakpoints.
+
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin card {
+  background: var(--q-surface);
+  border: 1px solid var(--q-line);
+  border-radius: var(--q-radius-lg);
+  box-shadow: var(--q-shadow-sm);
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--q-accent);
+  outline-offset: 3px;
+}

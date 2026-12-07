@@ -1,0 +1,434 @@
+// ------------------------------------------------------------------
+// Bootstrap 5 — only the layers we use (reboot, grid, utilities)
+// ------------------------------------------------------------------
+$font-family-sans-serif: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+$body-color: #2a3140;
+$body-bg: #ffffff;
+$primary: #2450e6;
+$link-color: #2450e6;
+$link-decoration: none;
+$headings-font-family: var(--font-display), var(--font-body), sans-serif;
+$headings-font-weight: 700;
+$headings-color: #0b1b33;
+$grid-gutter-width: 1.75rem;
+$container-padding-x: 3rem; // = 1.5rem each side
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1240px,
+);
+$enable-smooth-scroll: false;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
+
+// ------------------------------------------------------------------
+// Design tokens
+// ------------------------------------------------------------------
+:root {
+  --q-ink: #0b1b33; // deep navy — headings
+  --q-ink-2: #2a3140; // charcoal — body
+  --q-muted: #5b6577;
+  --q-faint: #8a93a4;
+  --q-line: #e5e8ef;
+  --q-line-strong: #d5dae4;
+
+  --q-bg: #ffffff;
+  --q-bg-soft: #f6f7fa; // off-white sections
+  --q-bg-tint: #f1f4fb;
+  --q-surface: #ffffff;
+
+  --q-accent: #2450e6; // sophisticated blue
+  --q-accent-deep: #1a3bb3;
+  --q-accent-soft: #eaf0ff;
+  --q-accent-2: #16a5c9; // cool cyan, used sparingly in gradients
+  --q-success: #0f9d6b;
+  --q-success-soft: #e6f6ef;
+  --q-warn: #c98512;
+  --q-warn-soft: #fdf4e3;
+  --q-navy-panel: #0a1830;
+
+  --q-gradient: linear-gradient(135deg, #2450e6 0%, #3c6df0 55%, #16a5c9 120%);
+  --q-radius-sm: 10px;
+  --q-radius: 14px;
+  --q-radius-lg: 20px;
+  --q-radius-xl: 28px;
+  --q-shadow-sm: 0 1px 2px rgba(11, 27, 51, 0.04), 0 2px 8px rgba(11, 27, 51, 0.04);
+  --q-shadow: 0 1px 2px rgba(11, 27, 51, 0.05), 0 12px 32px -8px rgba(11, 27, 51, 0.1);
+  --q-shadow-lg: 0 2px 4px rgba(11, 27, 51, 0.04), 0 30px 60px -20px rgba(11, 27, 51, 0.22);
+  --q-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --q-header-h: 72px;
+}
+
+// ------------------------------------------------------------------
+// Base
+// ------------------------------------------------------------------
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--q-header-h) + 16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--q-accent-soft);
+  color: var(--q-ink);
+}
+
+a {
+  transition: color 0.2s var(--q-ease);
+}
+:focus-visible {
+  outline: 2px solid var(--q-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+// Editorial serif accent used inside headlines: <em className="serif">
+.serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  background: var(--q-ink);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  &:focus {
+    top: 1rem;
+    color: #fff;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// ------------------------------------------------------------------
+// Layout primitives
+// ------------------------------------------------------------------
+.section {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  position: relative;
+}
+.section-sm {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.bg-soft {
+  background: var(--q-bg-soft);
+}
+.bg-tint {
+  background: var(--q-bg-tint);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--q-accent);
+  margin-bottom: 1.1rem;
+  &::before {
+    content: "";
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+}
+
+.display-1 {
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  color: var(--q-ink);
+}
+.display-2 {
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: var(--q-ink);
+}
+.display-3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--q-ink);
+}
+.lead-text {
+  font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+  line-height: 1.6;
+  color: var(--q-muted);
+}
+.text-ink {
+  color: var(--q-ink) !important;
+}
+.text-muted-q {
+  color: var(--q-muted) !important;
+}
+
+// ------------------------------------------------------------------
+// Buttons
+// ------------------------------------------------------------------
+.q-btn {
+  --btn-bg: var(--q-ink);
+  --btn-fg: #fff;
+  --btn-bd: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 50px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--btn-bd);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--q-ease),
+    box-shadow 0.25s var(--q-ease),
+    background 0.25s var(--q-ease),
+    color 0.25s var(--q-ease),
+    border-color 0.25s var(--q-ease);
+
+  svg {
+    transition: transform 0.3s var(--q-ease);
+  }
+  &:hover {
+    color: var(--btn-fg);
+    transform: translateY(-1px);
+    svg {
+      transform: translateX(3px);
+    }
+  }
+  &:active {
+    transform: translateY(0);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &--primary {
+    --btn-bg: var(--q-accent);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.25) inset,
+      0 8px 20px -8px rgba(36, 80, 230, 0.6);
+    &:hover {
+      --btn-bg: var(--q-accent-deep);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.25) inset,
+        0 14px 28px -10px rgba(36, 80, 230, 0.65);
+    }
+  }
+  &--dark:hover {
+    --btn-bg: #152a4d;
+  }
+  &--secondary {
+    --btn-bg: #fff;
+    --btn-fg: var(--q-ink);
+    --btn-bd: var(--q-line-strong);
+    &:hover {
+      --btn-bd: var(--q-ink);
+    }
+  }
+  &--light {
+    --btn-bg: #fff;
+    --btn-fg: var(--q-ink);
+    &:hover {
+      --btn-bg: #eef2ff;
+    }
+  }
+  &--ghost-light {
+    --btn-bg: transparent;
+    --btn-fg: #fff;
+    --btn-bd: rgba(255, 255, 255, 0.3);
+    &:hover {
+      --btn-bd: #fff;
+    }
+  }
+  &--sm {
+    height: 40px;
+    padding: 0 1rem;
+    font-size: 0.88rem;
+  }
+  &--block {
+    width: 100%;
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--q-accent);
+  svg {
+    transition: transform 0.25s var(--q-ease);
+  }
+  &:hover {
+    color: var(--q-accent-deep);
+    svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+// Small pill used in many places
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--q-accent-soft);
+  color: var(--q-accent-deep);
+  &--success {
+    background: var(--q-success-soft);
+    color: var(--q-success);
+  }
+  &--neutral {
+    background: var(--q-bg-soft);
+    color: var(--q-muted);
+    border: 1px solid var(--q-line);
+  }
+}
+
+// Subtle dotted grid backdrop
+.grid-backdrop {
+  background-image: radial-gradient(rgba(11, 27, 51, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+// Long-form legal / prose content
+.prose {
+  max-width: 760px;
+  h2 {
+    font-size: 1.45rem;
+    margin: 2.5rem 0 0.8rem;
+  }
+  p,
+  li {
+    color: var(--q-ink-2);
+  }
+  ul {
+    padding-left: 1.2rem;
+  }
+}
+
+// ------------------------------------------------------------------
+// Scroll reveal — only hides content once JS has confirmed it can reveal it
+// ------------------------------------------------------------------
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s var(--q-ease) var(--d, 0s),
+    transform 0.8s var(--q-ease) var(--d, 0s);
+  &.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+// Above-the-fold entrance: pure CSS so it never waits for JavaScript (protects LCP)
+.hero-in {
+  animation: heroIn 0.9s var(--q-ease) both;
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
+}
+
+// Inner-page hero headline — slightly smaller than the homepage display size
+.display-hero {
+  font-size: clamp(2.3rem, 4.4vw, 3.7rem);
+  font-weight: 700;
+  letter-spacing: -0.038em;
+  line-height: 1.04;
+  color: var(--q-ink);
+}
