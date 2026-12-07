@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
-import { site } from "@/content/site";
+import { absoluteUrl } from "@/lib/seo";
 import styles from "./PageHero.module.scss";
 
 type Crumb = { label: string; href: string };
@@ -26,7 +26,7 @@ export default function PageHero({ eyebrow, title, intro, actions, aside, crumbs
       "@type": "ListItem",
       position: i + 1,
       name: c.label,
-      item: new URL(c.href, site.url).toString(),
+      item: absoluteUrl(c.href),
     })),
   };
 

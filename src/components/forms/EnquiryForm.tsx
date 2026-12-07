@@ -80,14 +80,28 @@ export default function EnquiryForm() {
     setStatus("sending");
     setServerMsg("");
     try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      // Static hosting (e.g. GitHub Pages) has no API routes: post straight to Formspree when configured.
+      const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+      const { website, ...fields } = data;
+      const res = formspreeId
+        ? await fetch(`https://formspree.io/f/${formspreeId}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              ...fields,
+              _gotcha: website ?? "",
+              _replyto: fields.email,
+              _subject: `New enquiry from ${fields.name} (${fields.company})`,
+            }),
+          })
+        : await fetch("/api/enquiry", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: EnquiryErrors; message?: string };
       if (!res.ok || !json.ok) {
-        if (json.errors) setErrors(json.errors);
+        if (json.errors && !Array.isArray(json.errors)) setErrors(json.errors);
         setServerMsg(json.message ?? "Something went wrong. Please try again or email us directly.");
         setStatus("error");
         return;

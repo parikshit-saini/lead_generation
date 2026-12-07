@@ -8,13 +8,18 @@ type PageMeta = {
   noIndex?: boolean;
 };
 
+/** Absolute URL for a site path; keeps any sub-path in site.url (e.g. GitHub Pages /repo). */
+export function absoluteUrl(path: string) {
+  return `${site.url.replace(/\/+$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 /** Builds consistent, unique metadata (canonical, Open Graph, Twitter) for a page. */
 export function pageMetadata({ title, description, path, noIndex }: PageMeta): Metadata {
-  const url = new URL(path, site.url).toString();
+  const url = absoluteUrl(path);
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
       url,

@@ -12,3 +12,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...industries.map((i) => ({ url: `${site.url}/industries/${i.slug}`, lastModified: now, priority: 0.8 })),
   ];
 }
+
+export const dynamic = "force-static";
