@@ -1,4 +1,4 @@
-import { Eye, Target, Handshake, Scale, Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Target, SlidersHorizontal, MessagesSquare, Headset, Mail, Phone, MapPin, Clock } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import CtaBand from "@/components/sections/CtaBand";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -10,15 +10,15 @@ import styles from "./About.module.scss";
 
 export const metadata = pageMetadata({
   title: "About Us",
-  description: `${site.name} is a lead generation partner built on transparency: exclusive, consent-based leads, written qualification criteria and reporting on every outcome.`,
+  description: `${site.name} provides customized lead generation, prospect qualification and appointment setting for mortgage professionals, real estate agents, insurance providers and businesses.`,
   path: "/about",
 });
 
 const principles = [
-  { icon: Eye, title: "Show the work", text: "Sources, consent records and criteria are visible to clients. If we can't show it, we don't sell it." },
-  { icon: Target, title: "Measure what matters", text: "We optimise for qualified opportunities and closed deals, not clicks or form fills." },
-  { icon: Scale, title: "Compliance by design", text: "Consent, suppression and data-care rules are built into campaigns from the first draft." },
-  { icon: Handshake, title: "Earn the renewal", text: "Small pilots, clear terms and no lock-in. We keep clients by performing." },
+  { icon: Target, title: "Targeted campaigns", text: "Campaigns built around your ideal customer, locations and goals." },
+  { icon: SlidersHorizontal, title: "Customized criteria", text: "Qualification criteria agreed with you before a campaign starts." },
+  { icon: MessagesSquare, title: "Clear communication", text: "Clear lead delivery, regular updates and performance tracking." },
+  { icon: Headset, title: "Dedicated support", text: "A dedicated account contact who knows your business." },
 ];
 
 export default function AboutPage() {
@@ -29,10 +29,10 @@ export default function AboutPage() {
         eyebrow="About us"
         title={
           <>
-            We believe a lead should be a <em className="serif">promise</em>, not a gamble.
+            Your trusted partner for <em className="serif">smarter</em> lead generation.
           </>
         }
-        intro={`${site.name} exists because buying leads too often means paying for recycled data, unclear sources and arguments over quality. We built a partner model around the opposite.`}
+        intro={`At ${site.name}, we believe successful business growth starts with connecting with the right people.`}
       />
 
       <section className="section">
@@ -42,23 +42,23 @@ export default function AboutPage() {
               <Reveal>
                 <div className={styles.statement}>
                   <p className={styles.quote}>
-                    “The goal is simple: every lead we deliver should be one your best salesperson is glad to call.”
+                    “Help businesses spend less time searching for prospects and more time building valuable customer
+                    relationships.”
                   </p>
-                  <p className={styles.attr}>Our operating standard</p>
+                  <p className={styles.attr}>Our Mission</p>
                 </div>
               </Reveal>
             </div>
             <div className="col-lg-6">
-              <SectionHeading eyebrow="Our story" title="Built for sales teams, by people who've sat on both sides" />
+              <SectionHeading eyebrow="Who we are" title="Meaningful opportunities that support your business goals" />
               <Reveal delay={0.1}>
-                {/* Replace with your company's real story, founding year and team background. */}
                 <p className="text-muted-q mt-3">
-                  [Add your company story here: when and why the company was founded, the markets you serve, and the
-                  experience of the leadership team.]
+                  We provide customized lead generation solutions that help mortgage professionals, real estate agents,
+                  insurance providers and businesses build stronger sales pipelines.
                 </p>
                 <p className="text-muted-q">
-                  We work as an extension of our clients&apos; sales teams: campaigns, qualification and delivery are
-                  designed around how each team sells, and judged on what happens after the lead arrives.
+                  From identifying potential customers to qualifying prospects and arranging appointments, our focus is on
+                  delivering meaningful opportunities that support your business goals.
                 </p>
               </Reveal>
             </div>
@@ -91,7 +91,7 @@ export default function AboutPage() {
         <div className="container">
           <div className="row g-5 align-items-center">
             <div className="col-lg-6">
-              <SectionHeading eyebrow="Get in touch" title="Talk to the people who'll run your program" />
+              <SectionHeading eyebrow="Get in touch" title="Talk to our team" />
               <Reveal delay={0.1}>
                 <div className="d-flex flex-wrap gap-3 mt-4">
                   <ButtonLink href="/contact">Contact us</ButtonLink>

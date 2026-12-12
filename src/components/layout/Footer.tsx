@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import { services } from "@/content/services";
-import { industries } from "@/content/industries";
 import { legalNav, site } from "@/content/site";
 import styles from "./Footer.module.scss";
 
-const company = [
-  { label: "How it works", href: "/how-it-works" },
-  { label: "Lead quality & compliance", href: "/lead-quality" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Our Services", href: "/services" },
+  { label: "Mortgage Leads", href: "/industries/mortgage" },
+  { label: "Real Estate Leads", href: "/industries/real-estate" },
+  { label: "Insurance Leads", href: "/industries/insurance" },
+  { label: "Digital Marketing", href: "/services/digital-marketing" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export default function Footer() {
@@ -20,11 +21,11 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className="container">
         <div className="row g-5">
-          <div className="col-lg-4">
+          <div className="col-lg-5">
             <Logo light />
+            <p className={styles.brand}>{site.fullName}</p>
             <p className={styles.blurb}>
-              Exclusive, verified, consent-based leads and sales conversations for teams that measure revenue, not
-              contact counts.
+              Your trusted partner for smarter lead generation, appointment setting and business growth.
             </p>
             <ul className={styles.contact}>
               <li>
@@ -41,40 +42,48 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-          <FooterCol cls="col-6 col-md-4 col-lg-3" title="Services" links={services.map((s) => ({ label: s.name, href: `/services/${s.slug}` }))} />
-          <FooterCol cls="col-6 col-md-4 col-lg-3" title="Industries" links={industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}` }))} />
-          <FooterCol cls="col-6 col-md-4 col-lg-2" title="Company" links={company} />
+          <FooterCol cls="col-sm-6 col-lg-4" title="Quick Links" links={quickLinks} split />
+          <FooterCol cls="col-sm-6 col-lg-3" title="Legal Links" links={legalNav} />
         </div>
+
+        <p className={styles.tagline}>{site.tagline}</p>
 
         <div className={styles.bottom}>
           <p>
-            © {year} {site.legalName}. All rights reserved.
+            © {year} {site.fullName}. All Rights Reserved.
           </p>
-          <ul>
-            {legalNav.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
-              </li>
-            ))}
-            {site.social.map((s) => (
-              <li key={s.href}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {site.social.length > 0 && (
+            <ul>
+              {site.social.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </footer>
   );
 }
 
-function FooterCol({ cls, title, links }: { cls: string; title: string; links: { label: string; href: string }[] }) {
+function FooterCol({
+  cls,
+  title,
+  links,
+  split = false,
+}: {
+  cls: string;
+  title: string;
+  links: { label: string; href: string }[];
+  split?: boolean;
+}) {
   return (
     <div className={cls}>
       <h2 className={styles.colTitle}>{title}</h2>
-      <ul className={styles.links}>
+      <ul className={`${styles.links} ${split ? styles.split : ""}`}>
         {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href}>{l.label}</Link>

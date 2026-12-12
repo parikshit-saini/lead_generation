@@ -32,7 +32,7 @@ export default function PageHero({ eyebrow, title, intro, actions, aside, crumbs
 
   return (
     <section className={`${styles.hero} ${aside ? styles.withAside : ""}`}>
-      <div className={`${styles.bg} grid-backdrop`} aria-hidden="true" />
+      <div className={styles.bg} aria-hidden="true" />
       <div className="container position-relative">
         <nav aria-label="Breadcrumb" className={styles.crumbs}>
           <ol>

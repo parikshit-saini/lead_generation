@@ -7,7 +7,6 @@ import Faq from "@/components/sections/Faq";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import ButtonLink from "@/components/ui/ButtonLink";
-import ServiceVisual from "@/components/visuals/ServiceVisual";
 import LeadRecord from "@/components/visuals/LeadRecord";
 import { Icon } from "@/lib/icons";
 import { getService, services } from "@/content/services";
@@ -43,7 +42,7 @@ export default async function ServicePage({ params }: Params) {
     name: service.name,
     description: service.metaDescription,
     provider: { "@type": "Organization", name: site.name, url: site.url },
-    serviceType: "Lead generation",
+    serviceType: service.name,
   };
 
   return (
@@ -58,16 +57,11 @@ export default async function ServicePage({ params }: Params) {
         intro={service.summary}
         actions={
           <>
-            <ButtonLink href={`/contact?intent=sample&service=${encodeURIComponent(service.name)}`}>Get a lead sample</ButtonLink>
+            <ButtonLink href={`/contact?intent=quote&service=${encodeURIComponent(service.name)}`}>Get a Free Quote</ButtonLink>
             <ButtonLink href="/contact?intent=call" variant="secondary" arrow={false}>
-              Book a strategy call
+              Talk to Our Team
             </ButtonLink>
           </>
-        }
-        aside={
-          <div className={inner.visualFrame}>
-            <ServiceVisual slug={service.slug} />
-          </div>
         }
       />
 

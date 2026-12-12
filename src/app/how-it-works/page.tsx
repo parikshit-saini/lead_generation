@@ -1,4 +1,4 @@
-import { Check, Webhook, Mail, MessageSquare, LayoutDashboard, Database, PhoneForwarded } from "lucide-react";
+import { Check, Webhook, Mail, MessageSquare, LayoutDashboard, Database, CalendarCheck } from "lucide-react";
 import PageHero from "@/components/sections/PageHero";
 import CtaBand from "@/components/sections/CtaBand";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -12,37 +12,42 @@ import styles from "./HowItWorks.module.scss";
 export const metadata = pageMetadata({
   title: "How It Works",
   description:
-    "From discovery call to scaled pipeline: how we define qualification criteria, run a capped pilot, deliver leads in real time and report on every outcome.",
+    "A simple five-step process: understand your business, build your campaign, generate opportunities, qualify prospects, then deliver and optimize.",
   path: "/how-it-works",
 });
 
 const detail = [
   {
-    we: ["Understand your offer, markets and sales capacity", "Review current lead sources and conversion", "Give an honest view of feasibility and cost"],
-    you: ["Share your ideal customer and disqualifiers", "Tell us how your team follows up today"],
-    output: "A clear go / no-go recommendation",
+    we: ["Learn your industry and services", "Understand your target audience", "Agree your objectives and expected volume"],
+    you: ["Share your ideal customer profile", "Tell us how your team follows up today"],
+    output: "A clear understanding of your goals",
   },
   {
-    we: ["Write the qualification blueprint", "Draft scripts, forms and consent language", "Configure delivery, routing and caps"],
-    you: ["Approve criteria and billable definition", "Connect your CRM or delivery channel", "Complete your compliance review"],
-    output: "A signed-off blueprint and live integration",
+    we: ["Define target locations", "Build prospect profiles", "Set qualification criteria with you"],
+    you: ["Approve locations and criteria", "Confirm how you want leads or appointments delivered"],
+    output: "An agreed campaign plan",
   },
   {
-    we: ["Launch campaigns at capped volume", "Review every lead outcome with you", "Tune targeting, questions and routing"],
-    you: ["Contact leads quickly and tag outcomes", "Join a weekly 30-minute review"],
-    output: "Validated cost per qualified opportunity",
+    we: ["Launch targeted campaigns", "Attract relevant prospects", "Monitor early results"],
+    you: ["Keep us updated on capacity", "Flag any changes to your offer"],
+    output: "A flow of relevant prospects",
   },
   {
-    we: ["Increase volume in line with capacity", "Test new channels and audiences", "Report weekly, review strategy monthly"],
-    you: ["Keep outcome feedback flowing", "Adjust caps as your team grows"],
-    output: "Predictable, growing pipeline",
+    we: ["Verify prospect information", "Assess suitability against agreed criteria", "Filter out prospects who don't fit"],
+    you: ["Share feedback on prospect quality"],
+    output: "Prospects that match your criteria",
+  },
+  {
+    we: ["Deliver leads or appointments", "Review campaign performance", "Optimize targeting and qualification"],
+    you: ["Follow up quickly and share outcomes", "Join regular performance reviews"],
+    output: "A consistent, improving sales pipeline",
   },
 ];
 
 const delivery = [
   { icon: Database, name: "Direct CRM push", text: "Most major CRMs, with field mapping" },
   { icon: Webhook, name: "Webhook / API", text: "JSON to any endpoint, in real time" },
-  { icon: PhoneForwarded, name: "Live transfer", text: "Warm transfer to your queue or rep" },
+  { icon: CalendarCheck, name: "Booked appointments", text: "Meetings scheduled on your calendar" },
   { icon: Mail, name: "Email alerts", text: "Formatted lead summaries per rep" },
   { icon: MessageSquare, name: "SMS alerts", text: "Instant notification on mobile" },
   { icon: LayoutDashboard, name: "Client dashboard", text: "Every lead, source and status" },
@@ -56,11 +61,11 @@ export default function HowItWorksPage() {
         eyebrow="How it works"
         title={
           <>
-            A process designed to <em className="serif">earn</em> your trust.
+            A simple process. A <em className="serif">smarter</em> sales pipeline.
           </>
         }
-        intro="No long contracts on day one and no black box. We agree the rules together, prove quality in a capped pilot, then scale only what works."
-        actions={<ButtonLink href="/contact?intent=call">Start with a discovery call</ButtonLink>}
+        intro="We learn your business, build a campaign around your ideal customer, then generate, qualify and deliver opportunities, reviewing performance as we go."
+        actions={<ButtonLink href="/contact?intent=call">Book a consultation</ButtonLink>}
       />
 
       <section className="section">

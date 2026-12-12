@@ -5,17 +5,19 @@ export const industryOptions = [
   "Insurance",
   "Real Estate",
   "Home Services",
-  "Solar & Energy",
   "B2B & Technology",
   "Other",
 ] as const;
 
 export const serviceOptions = [
-  "Exclusive inbound leads",
-  "Live call transfers",
+  "Mortgage lead generation",
+  "Real estate lead generation",
+  "Insurance lead generation",
+  "Digital marketing",
   "Appointment setting",
-  "B2B outbound prospecting",
-  "Lead nurture & reactivation",
+  "B2B lead generation",
+  "Lead nurturing",
+  "CRM management",
   "Not sure yet",
 ] as const;
 
@@ -32,7 +34,7 @@ export type Enquiry = {
   company: string;
   message: string;
   consent: boolean;
-  intent: string; // "sample" | "call" | "general"
+  intent: string; // "quote" | "sample" | "call" | "general"
   website?: string; // honeypot
 };
 

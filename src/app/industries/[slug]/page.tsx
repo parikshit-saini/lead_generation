@@ -46,11 +46,9 @@ export default async function IndustryPage({ params }: Params) {
         intro={ind.intro}
         actions={
           <>
-            <ButtonLink href={`/contact?intent=sample&industry=${encodeURIComponent(ind.name)}`}>
-              Get a {ind.name.split(" ")[0].toLowerCase()} lead sample
-            </ButtonLink>
+            <ButtonLink href={`/contact?intent=quote&industry=${encodeURIComponent(ind.name)}`}>Get a Free Quote</ButtonLink>
             <ButtonLink href="/contact?intent=call" variant="secondary" arrow={false}>
-              Talk to a specialist
+              Talk to Our Team
             </ButtonLink>
           </>
         }
@@ -60,7 +58,7 @@ export default async function IndustryPage({ params }: Params) {
               <span>
                 <Icon name={ind.icon} size={20} />
               </span>
-              <p>Lead types we qualify</p>
+              <p>Our {ind.name.toLowerCase()} services include</p>
             </div>
             <ul>
               {ind.leadTypes.map((t) => (
@@ -143,7 +141,7 @@ export default async function IndustryPage({ params }: Params) {
 
       <section className="section bg-soft">
         <div className="container">
-          <SectionHeading eyebrow="Getting started" title="Live in weeks, not quarters" />
+          <SectionHeading eyebrow="Getting started" title="A simple process. A smarter sales pipeline." />
           <div className="mt-5">
             <ProcessTimeline />
           </div>

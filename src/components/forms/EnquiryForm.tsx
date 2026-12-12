@@ -19,8 +19,9 @@ const empty: Enquiry = {
 };
 
 const intentCopy: Record<string, { title: string; button: string }> = {
+  quote: { title: "Get a free quote", button: "Request my quote" },
   sample: { title: "Request a redacted lead sample", button: "Request my sample" },
-  call: { title: "Book a strategy call", button: "Request a call" },
+  call: { title: "Talk to our team", button: "Request a call" },
   general: { title: "Tell us about your goals", button: "Send enquiry" },
 };
 

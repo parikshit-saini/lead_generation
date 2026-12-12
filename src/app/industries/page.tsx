@@ -12,7 +12,7 @@ import styles from "./Industries.module.scss";
 export const metadata = pageMetadata({
   title: "Industries We Generate Leads For",
   description:
-    "Lead generation programs for mortgage, insurance, real estate, home services, solar and B2B technology, each with industry-specific qualification criteria.",
+    "Lead generation for mortgage, real estate, insurance, home services and B2B businesses, with campaigns built around your locations and qualification criteria.",
   path: "/industries",
 });
 
@@ -27,7 +27,7 @@ export default function IndustriesPage() {
             Different markets. <em className="serif">One standard</em> of quality.
           </>
         }
-        intro="Intent looks different in mortgage than in solar or SaaS. We start every program from how your buyers actually decide, and the rules your industry has to follow."
+        intro="We support mortgage, lending, real estate, insurance, home services and B2B businesses, with campaigns designed around your target locations and qualification criteria."
         actions={<ButtonLink href="/contact?intent=call">Discuss your market</ButtonLink>}
       />
       <section className="section">

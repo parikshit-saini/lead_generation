@@ -118,7 +118,7 @@ export default function Header() {
                       <div className={styles.megaFoot}>
                         <span>
                           {key === "services"
-                            ? "Not sure which model fits? We'll recommend one on a short call."
+                            ? "Not sure which service fits? We'll recommend one on a short call."
                             : "Don't see your industry? We build custom qualification programs."}
                         </span>
                         <Link href={`/${key}`} className="text-link">
@@ -141,11 +141,11 @@ export default function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <Link href="/contact" className={styles.talk}>
-            Talk to sales
+          <Link href="/contact?intent=call" className={styles.talk}>
+            Talk to Our Team
           </Link>
-          <ButtonLink href="/contact?intent=sample" size="sm">
-            Get a lead sample
+          <ButtonLink href="/contact?intent=quote" size="sm">
+            Get a Free Quote
           </ButtonLink>
         </div>
 
@@ -212,9 +212,9 @@ export default function Header() {
                 Contact
               </Link>
               <div className="d-grid gap-2 mt-4">
-                <ButtonLink href="/contact?intent=sample">Get a lead sample</ButtonLink>
+                <ButtonLink href="/contact?intent=quote">Get a Free Quote</ButtonLink>
                 <ButtonLink href="/contact?intent=call" variant="secondary" arrow={false}>
-                  Book a strategy call
+                  Talk to Our Team
                 </ButtonLink>
               </div>
             </nav>

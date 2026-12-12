@@ -364,12 +364,6 @@ svg {
   }
 }
 
-// Subtle dotted grid backdrop
-.grid-backdrop {
-  background-image: radial-gradient(rgba(11, 27, 51, 0.09) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
 // Long-form legal / prose content
 .prose {
   max-width: 760px;

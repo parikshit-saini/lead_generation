@@ -51,7 +51,7 @@ export default function LeadQualityPage() {
           </>
         }
         intro="Every lead we deliver passes written, pre-agreed checks and carries the evidence to prove it. Here is exactly what those checks are."
-        actions={<ButtonLink href="/contact?intent=sample">Request a sample lead</ButtonLink>}
+        actions={<ButtonLink href="/contact?intent=quote">Get a Free Quote</ButtonLink>}
       />
 
       <section className="section">

@@ -39,73 +39,36 @@ export const qualificationGates = [
 ];
 
 export const processSteps = [
-  {
-    title: "Discovery call",
-    time: "Day 1",
-    text: "We learn your offer, markets, sales capacity and what a good customer looks like. You get an honest view of fit, volume and likely cost.",
-  },
-  {
-    title: "Qualification blueprint",
-    time: "Days 2–5",
-    text: "Together we document criteria, disqualifiers, delivery format, caps and what counts as a billable lead. Nothing launches without your sign-off.",
-  },
-  {
-    title: "Pilot campaign",
-    time: "Weeks 2–4",
-    text: "A controlled pilot with capped volume. We review every lead outcome with you and tune targeting, questions and routing.",
-  },
-  {
-    title: "Scale with reporting",
-    time: "Ongoing",
-    text: "Volume grows with your capacity. Weekly reporting shows source, quality, contact rates and cost per qualified opportunity.",
-  },
-];
-
-export const engagementModels = [
-  {
-    name: "Pay per lead",
-    tag: "Most flexible",
-    text: "You pay for leads that meet the criteria in your blueprint. Ideal for testing a market or adding steady volume.",
-    points: ["Exclusive, real-time leads", "Daily & weekly caps", "Replacement policy for invalid leads", "Pause any time"],
-  },
-  {
-    name: "Pay per appointment or transfer",
-    tag: "Sales-ready",
-    text: "You pay for live conversations or held meetings. We handle contact, qualification and scheduling.",
-    points: ["Live transfers or booked meetings", "Agreed billable definition", "Call recordings & briefs", "Show-rate reminders"],
-    featured: true,
-  },
-  {
-    name: "Managed program",
-    tag: "Full funnel",
-    text: "A monthly program combining lead generation, nurture and appointment setting, run against a pipeline goal.",
-    points: ["Dedicated campaign manager", "Multi-channel campaigns", "CRM & reactivation included", "Monthly strategy review"],
-  },
+  { title: "Understand Your Business", time: "Step 1", text: "We learn your industry, target audience and objectives." },
+  { title: "Build Your Campaign", time: "Step 2", text: "We define locations, prospect profiles and qualification criteria." },
+  { title: "Generate Opportunities", time: "Step 3", text: "We execute targeted campaigns to attract relevant prospects." },
+  { title: "Qualify Prospects", time: "Step 4", text: "We verify information and assess suitability against agreed criteria." },
+  { title: "Deliver and Optimize", time: "Step 5", text: "We deliver leads or appointments and review campaign performance." },
 ];
 
 export const homeFaqs = [
   {
-    q: "What makes a lead “qualified”?",
-    a: "Before launch we agree on written criteria with you: consent, contactability, fit (such as location or eligibility) and intent (such as timeline and need). Only leads that pass every criterion are delivered and billed.",
+    q: "What industries do you serve?",
+    a: "We support mortgage, lending, real estate, insurance, home services and B2B businesses.",
   },
   {
-    q: "Are your leads shared with other companies?",
-    a: "Exclusive leads are delivered to one buyer only and are never resold. If a program uses any other model, it is stated clearly in your agreement before launch.",
+    q: "Are your leads exclusive?",
+    a: "Lead exclusivity will be defined in each campaign agreement. We can offer exclusive arrangements where agreed.",
   },
   {
-    q: "Where do the leads come from?",
-    a: "From campaigns we run specifically for you: search, social, content, and calls by our own qualification team. We do not sell scraped or purchased lists as inbound leads, and every record shows its source.",
+    q: "Can you generate leads in specific locations?",
+    a: "Yes. Campaigns can be designed around your target countries, states, cities and service areas.",
   },
   {
-    q: "How quickly can we start?",
-    a: "Most programs move from discovery to a pilot within two to three weeks, depending on your criteria, integrations and compliance review.",
+    q: "Do you provide appointment setting?",
+    a: "Yes. We can contact, qualify and schedule prospects based on your requirements.",
   },
   {
-    q: "What happens if a lead is bad?",
-    a: "Leads that fail the agreed criteria, such as a disconnected number or out-of-area address, can be flagged and are reviewed and credited under the replacement policy in your agreement.",
+    q: "How is pricing determined?",
+    a: "Pricing depends on the industry, target geography, campaign type, qualification criteria and expected volume.",
   },
   {
-    q: "Do you integrate with our CRM?",
-    a: "Yes. Leads can be delivered to most major CRMs, by webhook, email, SMS or a shared dashboard, in real time.",
+    q: "How do we get started?",
+    a: "Book a consultation with our team. We'll discuss your business objectives and recommend a suitable campaign.",
   },
 ];

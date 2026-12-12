@@ -51,7 +51,7 @@ export async function POST(req: Request) {
     company: clean(body.company, 120),
     message: clean(body.message, 2000),
     consent: body.consent === true,
-    intent: ["sample", "call", "general"].includes(clean(body.intent)) ? clean(body.intent) : "general",
+    intent: ["quote", "sample", "call", "general"].includes(clean(body.intent)) ? clean(body.intent) : "general",
   };
 
   const errors = validateEnquiry(enquiry);

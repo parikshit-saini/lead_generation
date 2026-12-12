@@ -10,14 +10,14 @@ type Props = {
 };
 
 const next = [
-  "A 30-minute call to understand your offer and markets",
-  "A written qualification blueprint for your review",
-  "A redacted sample of what your leads will look like",
+  "A consultation to understand your business objectives",
+  "A recommended campaign built around your goals",
+  "Clear next steps, with no obligation",
 ];
 
 export default function CtaBand({
-  title = "See what a qualified lead looks like for your business.",
-  text = "Tell us who you sell to. We'll come back with a qualification blueprint, an honest view of volume, and a redacted sample lead. No obligation.",
+  title = "Ready to Grow Your Business?",
+  text = "Stop chasing random prospects. Start connecting with the right opportunities. Let's create a lead generation strategy that works around your business goals.",
 }: Props) {
   return (
     <section className="section-sm" aria-labelledby="cta-title">
@@ -32,11 +32,11 @@ export default function CtaBand({
                 </h2>
                 <p className={styles.text}>{text}</p>
                 <div className="d-flex flex-wrap gap-3 mt-4">
-                  <ButtonLink href="/contact?intent=sample" variant="light">
-                    Get a lead sample
+                  <ButtonLink href="/contact?intent=quote" variant="light">
+                    Get Started
                   </ButtonLink>
                   <ButtonLink href="/contact?intent=call" variant="ghost-light" arrow={false}>
-                    Book a strategy call
+                    Talk to Our Team
                   </ButtonLink>
                 </div>
               </div>

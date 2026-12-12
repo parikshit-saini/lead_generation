@@ -16,55 +16,73 @@ export const industries: Industry[] = [
     slug: "mortgage",
     name: "Mortgage & Lending",
     icon: "Home",
-    headline: "Borrowers who are ready to talk rates, not just browsing them.",
+    headline: "High-intent mortgage leads that create opportunities.",
     intro:
-      "Purchase, refinance and specialty-loan leads screened for loan purpose, property, timeline and contactability, so your loan officers spend time on applications, not voicemail.",
+      "Connect with homeowners and prospective buyers looking for mortgage financing solutions. Reach prospects based on agreed locations, eligibility criteria and financing requirements.",
     metaDescription:
-      "Exclusive mortgage leads, refinance leads and live transfers, pre-qualified for loan purpose, property type, credit band and timeline.",
-    leadTypes: ["Purchase", "Refinance & cash-out", "FHA / VA / conventional", "Reverse mortgage", "Home equity", "Self-employed & non-QM"],
-    challenges: [
-      { title: "Shared leads, crowded inboxes", text: "Borrowers who get five calls in ten minutes stop answering. Exclusivity protects your first conversation." },
-      { title: "Rate shoppers vs. real borrowers", text: "Timeline, property and purpose questions separate research from intent." },
-      { title: "Compliance exposure", text: "Every record carries the consent language and timestamp your compliance team needs." },
+      "Mortgage lead generation: new home purchase, refinance, FHA, VA and conventional, home equity, cash-out and reverse mortgage prospects in your target locations.",
+    leadTypes: [
+      "New Home Purchase Mortgage Leads",
+      "Mortgage Refinance Leads",
+      "FHA, VA and Conventional Loan Inquiries",
+      "Home Equity and Cash-Out Refinance Prospects",
+      "Reverse Mortgage Inquiries",
     ],
-    criteria: ["Loan purpose", "Property type & value range", "Estimated loan amount", "Self-reported credit band", "Timeline to act", "State / licence coverage"],
-    services: ["exclusive-inbound-leads", "live-call-transfers", "lead-nurture-reactivation"],
-  },
-  {
-    slug: "insurance",
-    name: "Insurance",
-    icon: "HeartPulse",
-    headline: "Policy seekers matched to the lines and states you write.",
-    intro:
-      "Life, health, auto, home and commercial insurance leads filtered by coverage type, current carrier, renewal date and licensed state.",
-    metaDescription:
-      "Insurance leads and live transfers for life, health, Medicare, auto, home and commercial lines, filtered by state, coverage and renewal timing.",
-    leadTypes: ["Life & final expense", "Health & Medicare", "Auto", "Home & renters", "Commercial lines", "Renewal-window prospects"],
     challenges: [
-      { title: "Licence and state coverage", text: "Leads are filtered to the states and lines you are appointed to write." },
-      { title: "Timing is everything", text: "Renewal dates and life events signal when a prospect will actually switch." },
-      { title: "Regulated outreach", text: "Consent capture and call-recording rules are built into every campaign." },
+      { title: "Too much time searching", text: "Your loan officers should be talking to borrowers, not hunting for them." },
+      { title: "Browsers vs. real borrowers", text: "Financing need, property and timeline questions help separate research from intent." },
+      { title: "The right locations", text: "Campaigns are built around the states and areas you are licensed to serve." },
     ],
-    criteria: ["Coverage type", "Licensed state", "Current carrier", "Renewal / start date", "Household or business size", "Preferred contact time"],
-    services: ["live-call-transfers", "exclusive-inbound-leads", "appointment-setting"],
+    criteria: ["Loan purpose", "Property type & value range", "Estimated loan amount", "Timeline to act", "Location / licensed state", "Financing requirements"],
+    services: ["appointment-setting", "lead-nurturing", "digital-marketing"],
   },
   {
     slug: "real-estate",
     name: "Real Estate",
     icon: "Building2",
-    headline: "Buyers and sellers with a timeline, a budget and a reason to move.",
+    headline: "Connect with buyers and sellers ready to make a move.",
     intro:
-      "Buyer, seller and investor leads qualified on location, price range, financing status and move timeline, then routed to the right agent.",
+      "Build a stronger property sales pipeline with targeted real estate prospecting. Find relevant prospects based on property preferences, budget, location and buying or selling timelines.",
     metaDescription:
-      "Exclusive real estate buyer, seller and investor leads qualified by location, price range, financing status and timeline.",
-    leadTypes: ["Buyer leads", "Seller & valuation leads", "Investor leads", "Relocation", "Pre-approved buyers", "Expired & FSBO follow-up"],
-    challenges: [
-      { title: "Long, uneven timelines", text: "Nurture keeps 6–12 month prospects warm until they are ready." },
-      { title: "Agent routing", text: "Leads are routed by area, price band or language to the right agent." },
-      { title: "Portal dependency", text: "Your own lead flow means less reliance on shared portal enquiries." },
+      "Real estate lead generation: residential buyer leads, motivated seller leads, property investor leads and commercial real estate prospects, targeted by location.",
+    leadTypes: [
+      "Residential Property Buyer Leads",
+      "Motivated Home Seller Leads",
+      "Property Investor Leads",
+      "Commercial Real Estate Prospects",
+      "Location-Based Buyer and Seller Targeting",
     ],
-    criteria: ["Target area / postcode", "Price range", "Buy, sell or both", "Financing status", "Move timeline", "Property type"],
-    services: ["exclusive-inbound-leads", "appointment-setting", "lead-nurture-reactivation"],
+    challenges: [
+      { title: "Long, uneven timelines", text: "Nurturing keeps longer-term prospects warm until they are ready to move." },
+      { title: "The right agent", text: "Prospects can be routed by area, price range or property type." },
+      { title: "Portal dependency", text: "Your own flow of prospects means less reliance on shared portal enquiries." },
+    ],
+    criteria: ["Target area / postcode", "Budget / price range", "Buying, selling or both", "Property preferences", "Buying or selling timeline", "Financing status"],
+    services: ["appointment-setting", "lead-nurturing", "digital-marketing"],
+  },
+  {
+    slug: "insurance",
+    name: "Insurance",
+    icon: "HeartPulse",
+    headline: "Reach more potential insurance customers.",
+    intro:
+      "Expand your customer base with targeted insurance prospects matched to your business requirements. Our campaigns focus on relevant prospects and agreed qualification requirements.",
+    metaDescription:
+      "Insurance lead generation: life, health, auto and home insurance leads, plus Medicare and other insurance inquiries where applicable.",
+    leadTypes: [
+      "Life Insurance Leads",
+      "Health Insurance Leads",
+      "Auto Insurance Leads",
+      "Home Insurance Leads",
+      "Medicare and Other Insurance Inquiries, Where Applicable",
+    ],
+    challenges: [
+      { title: "Licence and state coverage", text: "Prospects are matched to the states and lines you write." },
+      { title: "Timing matters", text: "Renewal dates and life events signal when a prospect is ready to switch." },
+      { title: "Regulated outreach", text: "Contact permission and call rules are built into every campaign." },
+    ],
+    criteria: ["Coverage type", "Licensed state", "Current carrier", "Renewal / start date", "Household size", "Preferred contact time"],
+    services: ["appointment-setting", "lead-nurturing", "digital-marketing"],
   },
   {
     slug: "home-services",
@@ -74,7 +92,7 @@ export const industries: Industry[] = [
     intro:
       "Roofing, HVAC, plumbing, remodelling and restoration leads verified for homeownership, service area and project scope, with booked estimates available.",
     metaDescription:
-      "Exclusive home services leads for roofing, HVAC, plumbing, remodelling and restoration, verified for homeownership and service area.",
+      "Home services leads for roofing, HVAC, plumbing, remodelling and restoration, verified for homeownership and service area.",
     leadTypes: ["Roofing", "HVAC", "Plumbing", "Remodelling", "Windows & doors", "Restoration"],
     challenges: [
       { title: "Service-area waste", text: "Postcode-level targeting stops you paying for jobs you cannot reach." },
@@ -82,25 +100,7 @@ export const industries: Industry[] = [
       { title: "Seasonal swings", text: "Volume caps flex with your crew capacity through the year." },
     ],
     criteria: ["Homeowner confirmed", "Service area / postcode", "Project type & scope", "Urgency", "Budget range", "Preferred estimate time"],
-    services: ["exclusive-inbound-leads", "appointment-setting", "live-call-transfers"],
-  },
-  {
-    slug: "solar",
-    name: "Solar & Energy",
-    icon: "Sun",
-    headline: "Homeowners whose roof, bill and timeline make solar a real option.",
-    intro:
-      "Residential and commercial solar leads screened for ownership, roof suitability, monthly energy spend and utility, with appointments set for your consultants.",
-    metaDescription:
-      "Solar leads and appointments pre-qualified for homeownership, roof suitability, utility and monthly energy bill.",
-    leadTypes: ["Residential solar", "Battery storage", "Commercial solar", "EV chargers", "Energy efficiency", "Financing-ready homeowners"],
-    challenges: [
-      { title: "Unsuitable properties", text: "Ownership, shading and roof questions filter out jobs that will never install." },
-      { title: "Long sales cycles", text: "Booked consultations keep consultants in front of qualified homeowners." },
-      { title: "Consumer protection rules", text: "Transparent offers and recorded consent protect your brand." },
-    ],
-    criteria: ["Homeowner confirmed", "Average monthly bill", "Utility provider", "Roof type & shading", "Credit band (self-reported)", "Timeline"],
-    services: ["appointment-setting", "exclusive-inbound-leads", "live-call-transfers"],
+    services: ["appointment-setting", "digital-marketing", "crm-management"],
   },
   {
     slug: "b2b-technology",
@@ -118,7 +118,7 @@ export const industries: Industry[] = [
       { title: "SDR ramp time", text: "A ready-made outbound engine while you build your own team." },
     ],
     criteria: ["Industry & company size", "Role & seniority", "Tech stack / trigger", "Current solution", "Budget cycle", "Meeting accepted"],
-    services: ["b2b-outbound-prospecting", "appointment-setting", "lead-nurture-reactivation"],
+    services: ["b2b-lead-generation", "appointment-setting", "lead-nurturing"],
   },
 ];
 

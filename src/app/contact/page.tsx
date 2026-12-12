@@ -8,7 +8,7 @@ import styles from "./Contact.module.scss";
 
 export const metadata = pageMetadata({
   title: "Contact Us — Get a Lead Sample or Strategy Call",
-  description: `Request a redacted lead sample or book a strategy call with ${site.name}. Tell us your industry and targets and we'll reply ${site.contact.responseTime}.`,
+  description: `Get a free quote or talk to the ${site.name} team. Tell us your industry and targets and we'll reply ${site.contact.responseTime}.`,
   path: "/contact",
 });
 
@@ -21,7 +21,6 @@ const steps = [
 export default function ContactPage() {
   return (
     <section className={styles.wrap}>
-      <div className={`${styles.bg} grid-backdrop`} aria-hidden="true" />
       <div className="container position-relative">
         <div className="row g-5">
           <div className="col-lg-5">

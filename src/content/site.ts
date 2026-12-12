@@ -13,10 +13,11 @@
 
 export const site = {
   name: "Qualient",
+  fullName: "Qualient Lead Generation",
   legalName: "[Qualient Lead Solutions Pvt. Ltd.]",
-  tagline: "Qualified conversations, not contact lists.",
+  tagline: "Quality Leads. Real Conversations. More Business.",
   description:
-    "Qualient delivers exclusive, verified and consent-based leads, live transfers and booked appointments for mortgage, insurance, real estate, home services, solar and B2B sales teams.",
+    "Qualient connects mortgage, real estate, insurance and growing businesses with targeted, verified prospects through lead generation, prospect qualification, appointment setting and digital marketing.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com",
   locale: "en_US",
 
@@ -54,11 +55,10 @@ export type NavItem = { label: string; href: string; description?: string };
 export const primaryNav: NavItem[] = [
   { label: "How it works", href: "/how-it-works" },
   { label: "Lead quality", href: "/lead-quality" },
-  { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
 ];
 
 export const legalNav: NavItem[] = [
-  { label: "Privacy policy", href: "/privacy" },
-  { label: "Terms of service", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms and Conditions", href: "/terms" },
 ];

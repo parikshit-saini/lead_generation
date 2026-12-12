@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 // Static export for GitHub Pages: set GITHUB_PAGES=true (and BASE_PATH=/<repo> for project sites).
@@ -18,6 +19,8 @@ const nextConfig: NextConfig = {
     : { images: { formats: ["image/avif", "image/webp"] } }),
   experimental: { optimizePackageImports: ["lucide-react", "framer-motion"] },
   sassOptions: {
+    // Lets Bootstrap's internal relative @imports resolve under Turbopack on Windows.
+    loadPaths: [path.join(process.cwd(), "node_modules/bootstrap/scss")],
     // Bootstrap 5.3 still uses @import internally; silence its deprecation noise.
     silenceDeprecations: ["import", "global-builtin", "color-functions", "if-function"],
     quietDeps: true,

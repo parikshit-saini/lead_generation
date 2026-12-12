@@ -7,7 +7,7 @@
   font-size: 0.93rem;
 }
 .blurb {
-  margin: 1.25rem 0 1.5rem;
+  margin: 0.5rem 0 1.5rem;
   max-width: 340px;
   line-height: 1.6;
 }
@@ -55,8 +55,25 @@
     }
   }
 }
+.brand {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: #fff;
+}
+.split {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.5rem;
+}
+.tagline {
+  margin: 3.5rem 0 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
 .bottom {
-  margin-top: 4rem;
+  margin-top: 1.75rem;
   padding-top: 1.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
